@@ -2,6 +2,56 @@
 
 Plataforma web para **convertir datos de calidad del aire en decisiones**: importa mediciones (CSV/Excel), revisa su calidad, analiza patrones, predice las próximas horas e interpreta los resultados con IA.
 
+## ¿Qué es DataVision Air?
+
+DataVision Air es una plataforma web que **convierte tablas de mediciones ambientales en información que se puede entender y usar**. Subes un archivo con los datos de tus estaciones de monitoreo y la plataforma los revisa, los limpia, los resume en gráficas, detecta patrones, estima cómo evolucionará el aire en las próximas horas y te lo explica en lenguaje claro.
+
+Está pensada para quien necesita **tomar decisiones con datos de calidad del aire** sin armar sus propios scripts de análisis: equipos ambientales, entidades locales, proyectos académicos y ciudadanos interesados. Viene con datos de muestra de **Barranquilla** (4 estaciones, 14 días) para probarla de inmediato.
+
+## ¿Qué problema resuelve?
+
+Los datos de calidad del aire suelen llegar en archivos sueltos, con huecos, valores imposibles y formatos distintos. Interpretarlos exige tiempo y conocimientos de estadística. DataVision Air automatiza ese recorrido:
+
+| Antes | Con DataVision Air |
+|---|---|
+| Archivos CSV/Excel con columnas y nombres distintos | Importación con reconocimiento automático de columnas |
+| Datos faltantes, duplicados y valores atípicos sin revisar | Informe de calidad por variable y limpieza automática (se puede desactivar) |
+| Números sueltos difíciles de interpretar | Estado del aire (Bueno → Muy dañino) y gráficas listas |
+| Sin idea de lo que pasará después | Predicción de las próximas 72 horas con rango probable |
+| Resultados que solo entiende un analista | Interpretación en lenguaje claro y recomendaciones |
+
+## Funcionalidades principales
+
+- **Importar datos:** sube un CSV o Excel (arrastrando el archivo) o carga los datos de muestra. Reconoce columnas en español o inglés, con o sin tildes y unidades.
+- **Procesar datos:** muestra filas, duplicados, porcentaje de faltantes y valores atípicos por variable, con vista previa de los datos. Limpia duplicados, descarta valores imposibles e interpola huecos cortos.
+- **Dashboard:** PM2.5 promedio, estado del aire, estación más afectada, tendencia diaria y comparación entre estaciones.
+- **Analizar:** evolución en el tiempo por variable y estación, promedio por hora del día («el ritmo de la ciudad»), correlaciones entre variables y predicción de las próximas 72 horas.
+- **Inteligencia artificial:** haz preguntas sobre tus datos y recibe una explicación en español. Funciona sin clave (interpretación local por reglas) y se potencia al configurar una API de IA.
+- **Informes:** resumen estadístico por variable, exportable en CSV o imprimible como PDF.
+- **Cuentas y privacidad:** inicio de sesión con correo y contraseña o con Google. Cada usuario ve únicamente sus propios datos.
+
+Variables que analiza: **PM2.5, PM10, O₃, NO₂, temperatura y humedad**.
+
+## Cómo funciona
+
+1. **Inicias sesión** con tu correo o tu cuenta de Google.
+2. **Importas** tus mediciones o cargas los datos de muestra.
+3. **Revisas la calidad** de los datos y decides si se limpian antes de analizarlos.
+4. **Exploras** el dashboard, las tendencias, los patrones por hora y las correlaciones.
+5. **Predices** las próximas 72 horas de la variable que elijas.
+6. **Preguntas** a la IA qué significan los resultados y qué recomienda.
+7. **Exportas** el informe para compartirlo.
+
+## Tecnologías
+
+| Capa | Tecnologías | Para qué se usa |
+|---|---|---|
+| Frontend | React, TypeScript, Vite, Recharts | Interfaz, formularios, tablas y gráficas |
+| Backend | Python, FastAPI, Pydantic | Rutas, servicios y procesamiento |
+| Análisis de datos | Pandas, NumPy, Scikit-learn | Limpieza, estadísticas, patrones y predicciones |
+| Datos y servicios | Firebase Auth, Firestore, API de IA (opcional) | Sesión, almacenamiento e interpretación inteligente |
+| Infraestructura | Docker, GitHub Actions | Ejecución en contenedores e integración continua |
+
 ## Arquitectura
 
 ```
@@ -97,12 +147,6 @@ cp .env.example .env               # confirma FIREBASE_CREDENTIALS_PATH
 uvicorn app.main:app --reload
 ```
 
-git init
-git add README.md
-git commit -m "first commit"
-git branch -M main
-git remote add origin https://github.com/Bs-cards/Data-vision.git
-git push -u origin main
 
 Documentación interactiva: http://localhost:8000/docs (las rutas piden el token de Firebase; usa la app web).
 
