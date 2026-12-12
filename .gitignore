@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Secretos (NUNCA subir a GitHub)
+.env
+.env.local
+firebase-service-account.json
+*-firebase-adminsdk-*.json
+
+# Editores / SO
+.vscode/
+.idea/
+.DS_Store

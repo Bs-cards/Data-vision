@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Solo el backend (Firebase Admin SDK) lee y escribe en Firestore.
+    // El Admin SDK ignora estas reglas; bloquear al cliente evita accesos directos desde el navegador.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
